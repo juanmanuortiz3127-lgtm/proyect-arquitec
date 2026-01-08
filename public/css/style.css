@@ -1,0 +1,455 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.left-panel {
+  flex: 1;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../img/fondoLogin.jpg");
+  color: rgb(255, 255, 255);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.left-content {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin-top: 120px;
+}
+
+.left-panel h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.left-panel .highlight {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffcc00;
+  margin-bottom: 30px;
+  display: inline-block;
+}
+
+.left-panel .sub-highlight {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 30px;
+  border-left: 4px solid #ffcc00;
+  padding-left: 15px;
+}
+
+.left-panel p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(255, 255, 255);
+  padding: 30px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.logo span {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #ff0000;
+}
+
+.saber-pro-btn {
+  background-color: #ff0000;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.saber-pro-btn:hover {
+  background-color: #083366;
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.login-header p {
+  color: #666;
+  font-size: 1rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #0a2c5c;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(10, 44, 92, 0.2);
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #666;
+}
+
+.loginBtn {
+  width: 100%;
+  background-color: #ffcc00;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.login-btn:hover {
+  background-color: #083366;
+}
+
+.help-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.help-link a {
+  color: #0a2c5c;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.help-link i {
+  margin-right: 5px;
+}
+
+.help-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    min-height: 40vh;
+    padding: 20px;
+  }
+
+  .left-panel h1 {
+    font-size: 2rem;
+  }
+
+  .left-panel .highlight {
+    font-size: 2.5rem;
+  }
+
+  .left-panel .sub-highlight {
+    font-size: 1.5rem;
+  }
+
+  .right-panel {
+    padding: 20px;
+  }
+}
+
+.team-image-container {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.team-image {
+  max-width: 100%;
+  height: auto;
+  max-height: 150px;
+}
+
+.escudo {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 200px;
+  height: auto;
+}
+
+/* ANIMACIONES DEL LOGIN                */
+
+/* Animación de los puntos de carga */
+@keyframes loading-dots {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.loginBtn.loading .spinner {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.loginBtn.loading .spinner::before,
+.loginBtn.loading .spinner::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  border-radius: 50%;
+  margin: 0 4px;
+  animation: loading-dots 1.2s infinite ease-in-out both;
+}
+
+.loginBtn.loading .spinner::before {
+  animation-delay: -0.32s;
+}
+
+.loginBtn.loading .spinner::after {
+  animation-delay: -0.16s;
+}
+
+.loginBtn.loading {
+  font-size: 0;
+  pointer-events: none;
+}
+
+/* Animación de resorte del formulario */
+@keyframes form-jump {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.login-container.loading {
+  animation: form-jump 0.8s ease-in-out;
+}
+
+/* Animación de fondo del panel izquierdo */
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.left-panel {
+  background: linear-gradient(-45deg, #1abc9c, #2ecc71, #3498db, #9b59b6);
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+}
+
+/* ALERTA ANIMADA                       */
+
+/* Contenedor principal de la alerta */
+.alert-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  pointer-events: none; /* Permite que los clics pasen a través del contenedor */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Recuadro de la alerta */
+.alert-box {
+  background-color: #333;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: translateY(100px) scale(0.8);
+  opacity: 0;
+  animation-duration: 0.5s;
+  animation-fill-mode: forwards;
+  margin-top: 10px;
+}
+
+/* Animación de entrada (aparece) */
+@keyframes slide-in {
+  0% {
+    transform: translateY(100px) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Animación de salida (desaparece) */
+@keyframes fade-out {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Clases para activar las animaciones */
+.alert-box.show {
+  animation-name: slide-in;
+}
+
+.alert-box.hide {
+  animation-name: fade-out;
+}
+
+/* Colores para mensajes de éxito y error */
+.alert-box.success {
+  background-color: #2ecc71; /* Verde */
+}
+
+.alert-box.error {
+  background-color: #e74c3c; /* Rojo */
+}
+
+.support-links {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.support-links a {
+  color: white;
+  text-decoration: none;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+
+.support-links a:hover {
+  color: #ffcc00;
+}
+
+.support-links i {
+  margin-right: 10px;
+}

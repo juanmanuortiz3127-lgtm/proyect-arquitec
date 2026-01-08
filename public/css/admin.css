@@ -1,0 +1,567 @@
+/*
+    ESTILOS CORPORATIVOS SIRAB ADMIN
+    Paleta:
+    - Principal (Rojo Corporativo): #C53030
+    - Secundario (Gris Oscuro/Sidebar): #2c3e50
+    - Fondo Principal: #f5f7fa
+    - Contenido (Cards): Blanco puro
+    
+    Colores Mejorados:
+    - Botón Editar (Amarillo Amigable): #FFC300
+    - Botón Eliminar (Rojo Amigable): #E8746F
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --color-primary: #C53030; /* Rojo  */
+    --color-secondary: #2c3e50; /* Gris Oscuro  */
+    --color-background: #f5f7fa; /* Fondo Limpio */
+    --color-text-dark: #333;
+    --color-text-light: #ecf0f1;
+    --color-card-bg: #ffffff;
+    --color-danger: #E53E3E;
+    
+    /* Colores solicitados para la mejora de la tabla */
+    --color-edit-button: #FFC300; /* Amarillo Amigable */
+    --color-delete-button: #E8746F; /* Rojo Amigable */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+}
+
+/* BARRA LATERAL Y CONTENIDO PRINCIPAL */
+
+.sidebar {
+    width: 250px;
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+    font-weight: 700;
+}
+
+.sidebar a {
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--color-text-light);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: background-color 0.2s, border-left 0.2s, color 0.2s;
+    font-size: 0.95rem;
+}
+
+.sidebar a:hover {
+    background-color: #3d5168;
+    color: #ffffff;
+}
+
+.sidebar a.active {
+    background-color: rgba(197, 48, 48, 0.2);
+    border-left: 5px solid var(--color-primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar.collapsed {
+    width: 60px;
+}
+
+.sidebar.collapsed span {
+    display: none;
+}
+
+.sidebar.collapsed a {
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+}
+
+.header {
+    background-color: var(--color-card-bg);
+    padding: 20px 30px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-left: 15px;
+}
+
+.header p {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+#menuToggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-primary);
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+#menuToggle:hover {
+    background-color: #f0f0f0;
+}
+
+.section {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.card {
+    background-color: var(--color-card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    border-top: 4px solid var(--color-primary);
+}
+
+.card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+    font-weight: 600;
+}
+
+/* --------------------
+    FORMULARIOS Y BOTONES GENERALES
+    -------------------- */
+
+.form-user {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.form-user input[type="text"],
+.form-user input[type="password"],
+.form-user select {
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 200px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-user input:focus,
+.form-user select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(197, 48, 48, 0.2);
+}
+
+.form-user button,
+.btn-primary,
+.btn-danger {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-user button:not(.btn-danger),
+.btn-primary {
+    background-color: var(--color-primary);
+    box-shadow: 0 4px 6px rgba(197, 48, 48, 0.2);
+}
+
+.form-user button:hover:not(.btn-danger),
+.btn-primary:hover {
+    background-color: #A32929;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px rgba(197, 48, 48, 0.3);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    box-shadow: 0 4px 6px rgba(229, 62, 62, 0.2);
+}
+
+.btn-danger:hover {
+    background-color: #B93030;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px rgba(229, 62, 62, 0.3);
+}
+
+.alert-message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.alert-message.success {
+    background-color: #f0fff4;
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+.alert-message.error {
+    background-color: #fff5f5;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+
+
+/* --------------------
+    TABLAS Y ACCIONES DE FILA
+    -------------------- */
+
+.user-table, .report-table {
+    width: 100%;
+    border-collapse: collapse; 
+    border-spacing: 0;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    border: 1px solid #ddd; 
+    border-radius: 8px;
+    overflow: hidden; 
+}
+
+.user-table th, .report-table th {
+    background-color: #ededed;
+    color: var(--color-text-dark);
+    font-weight: 700;
+    padding: 15px 10px;
+    text-align: left;
+    border: 1px solid #ddd; 
+    border-width: 0 1px 1px 0; 
+}
+
+.user-table th:first-child, .report-table th:first-child {
+    border-left: none; 
+}
+
+.user-table th:last-child, .report-table th:last-child {
+    border-right: none; 
+}
+
+.user-table td, .report-table td {
+    padding: 15px 10px;
+    border: 1px solid #ddd; 
+    border-width: 0 1px 1px 0; 
+}
+
+.user-table td:last-child, .report-table td:last-child {
+    border-right: none; 
+}
+
+.user-table tbody tr:last-child td {
+    border-bottom: none; 
+}
+
+.user-table tbody tr:hover, .report-table tbody tr:hover {
+    background-color: #f7f7f7;
+}
+
+/* --------------------
+    ESTILO DE BOTONES DE ACCIÓN (Corregido y Priorizado)
+    -------------------- */
+
+.action-buttons-container {
+    display: flex;
+    gap: 8px;
+}
+
+/* Estilos comunes para los botones en las tablas (usuarios, reportes, etc.) */
+.user-table .action-button, 
+.report-table .action-button {
+    display: inline-block; 
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    border: 1px solid transparent; 
+    cursor: pointer;
+}
+
+/* Botón de editar: amarillo suave */
+.user-table .action-button.edit,
+.report-table .action-button.edit {
+    color: var(--color-text-dark); 
+    background-color: var(--color-edit-button); 
+    border-color: var(--color-edit-button);
+    /* Sombra para destacar */
+    box-shadow: 0 2px 4px rgba(255, 195, 0, 0.4);
+}
+
+.user-table .action-button.edit:hover,
+.report-table .action-button.edit:hover {
+    background-color: #f0b300; /* Amarillo un poco más oscuro */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(255, 195, 0, 0.6);
+}
+
+/* Estilo para Botón de eliminar: rojo */
+.user-table .action-button.delete,
+.report-table .action-button.delete {
+    color: white; 
+    background-color: var(--color-delete-button); 
+    border-color: var(--color-delete-button);
+    /* Sombra para destacar */
+    box-shadow: 0 2px 4px rgba(232, 116, 111, 0.4);
+}
+
+.user-table .action-button.delete:hover,
+.report-table .action-button.delete:hover {
+    background-color: #d86460; /* Rojo un poco más oscuro */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(232, 116, 111, 0.6);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    .sidebar h2 {
+        display: none;
+    }
+    .sidebar a span {
+        display: none;
+    }
+    .sidebar a {
+        justify-content: center;
+        padding: 15px 0;
+    }
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    .section {
+        padding: 20px;
+    }
+
+    /* Aquí se mejora la visibilidad de la tabla */
+    .user-table, .report-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+/* Estilos ventana emergente, cubre toda la pantalla con fondo semitransparente */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* Más oscuro para contraste */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow: auto;
+  backdrop-filter: blur(4px); /* Efecto glassmorphism opcional */
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  margin: 20px auto;
+  box-sizing: border-box;
+  transform: scale(0.95); /* Inicia ligeramente más pequeño */
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards; /* Animación de entrada */
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Botón para cerrar */
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 50%;
+}
+
+.close-button:hover {
+  color: #d00000;
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* Título del modal */
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #333;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Aqui creamos las etiquetas de los formularios */
+.modal-content label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 600;
+  color: #444;
+  transition: color 0.2s;
+}
+
+.modal-content label:hover {
+  color: #C53030;
+}
+
+/* Creamos inputs y selects del modal:
+   - Ancho completo, padding y bordes redondeados
+   - Transiciones suaves al interactuar */
+.modal-content input[type="text"],
+.modal-content select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.modal-content input[type="text"]:focus,
+.modal-content select:focus {
+  border-color: #C53030;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Así creamos el botón "Guardar Cambios en rojo con:
+   - Animaciones suaves" (0.2-0.3s)
+   - Sombra y bordes redondeados
+   - Espaciado generoso y texto destacado */
+.btn-primary {
+  background-color: #C53030;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 8px rgba(197, 48, 48, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #B82D2D;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 12px rgba(197, 48, 48, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px rgba(197, 48, 48, 0.3);
+}
+
+/* Así creamos nuestras alertas animadas: 
+   - Aparecen deslizándose desde abajo con efecto de desvanecimiento
+   - Tienen padding redondeado y espacio superior
+   - La animación dura 0.3s para una experiencia suave */
+.alert-message {
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.alert-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.alert-message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-left: 4px solid #155724;
+}
+
+.alert-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-left: 4px solid #721c24;
+}

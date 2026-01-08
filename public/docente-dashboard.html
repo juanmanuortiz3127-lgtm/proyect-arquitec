@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docente Dashboard - SIRAB 2025</title>
+    <link rel="stylesheet" href="style/style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/docente.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>SIRAB Docente</h2>
+        <a href="#" class="active"><i class="fas fa-chalkboard-teacher"></i> Mis Cursos</a>
+        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Panel del Docente</h1>
+            <p id="welcomeText">Bienvenido, Docente</p>
+        </div>
+
+        <div class="card" id="courseListCard">
+            <h2>Mis Cursos Asignados</h2>
+            <div id="courseList" class="course-list">
+            </div>
+        </div>
+        
+        <div class="card" id="gradesCard" style="display: none;">
+            <div class="card-header-actions">
+                <button id="backToCoursesBtn" class="btn-secondary-outline" style="margin-right: auto;"><i class="fas fa-arrow-left"></i> Volver a Cursos</button>
+            </div>
+            
+            <h2 id="courseTitle"></h2>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button id="manageEvaluationsBtn" class="btn-secondary"><i class="fas fa-clipboard-list"></i> Configurar Evaluaciones</button>
+                <button id="gradeSubmissionsBtn" class="btn-primary"><i class="fas fa-check-double"></i> Calificar Entregas</button>
+            </div>
+            
+            <hr>
+            
+            <h3>Gestión de Calificaciones Finales</h3>
+            <p>Período de calificación: 
+                <select id="gradePeriod">
+                    <option value="Corte1">Corte 1 (30%)</option>
+                    <option value="Corte2">Corte 2 (30%)</option>
+                    <option value="ExamenFinal" selected>Examen Final (40%)</option>
+                </select>
+            </p>
+            
+            <div id="gradeMessage" class="alert-message" style="display: none;"></div>
+            
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Calificación Actual</th>
+                        <th>Nueva Calificación (0.0 - 5.0)</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="studentGradeBody">
+                    </tbody>
+            </table>
+            
+        </div>
+
+        <div class="card evaluation-card" id="evaluationCard" style="display: none;">
+            <div class="card-header-actions">
+                <button id="backToGradesBtn" class="btn-secondary-outline" style="margin-right: auto;"><i class="fas fa-arrow-left"></i> Volver a Gestión de Notas</button>
+            </div>
+            <h2 id="evalCourseTitle">Configuración de Evaluación</h2>
+            <div id="evalConfigMessage" class="alert-message" style="display: none;"></div>
+
+            <h3>1. Datos Generales y Tiempos</h3>
+            <div class="form-group-grid">
+                <div>
+                    <label for="evalType">Tipo de Evaluación:</label>
+                    <select id="evalType" required>
+                        <option value="">Seleccione el corte...</option>
+                        <option value="Corte1">Corte 1</option>
+                        <option value="Corte2">Corte 2</option>
+                        <option value="ExamenFinal">Examen Final</option>
+                        <option value="Quiz">Quiz / Tarea</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="evalUnit">Unidad/Tema:</label>
+                    <input type="text" id="evalUnit" placeholder="Ej: Unidad 3: Introducción a SQL" required>
+                </div>
+                <div>
+                    <label for="evalTime">Tiempo Límite (minutos):</label>
+                    <input type="number" id="evalTime" min="1" placeholder="Ej: 60" required>
+                </div>
+                <div>
+                    <label for="evalDate">Día de Apertura:</label>
+                    <input type="date" id="evalDate" required>
+                </div>
+                <div>
+                    <label for="evalTimeOpen">Hora de Apertura:</label>
+                    <input type="time" id="evalTimeOpen" required>
+                </div>
+                 <div>
+                    <label for="evalDateClose">Día de Cierre:</label>
+                    <input type="date" id="evalDateClose" required>
+                </div>
+                <div>
+                    <label for="evalTimeClose">Hora de Cierre:</label>
+                    <input type="time" id="evalTimeClose" required>
+                </div>
+                </div>
+            <hr>
+
+            <h3>2. Diseño del Examen (Preguntas Abiertas)</h3>
+            
+            <div class="form-group-inline" style="display: flex; align-items: center; margin-bottom: 15px;">
+                <label for="questionCount">Cantidad de Preguntas (Límite):</label>
+                <input type="number" id="questionCount" min="1" max="50" value="1" required style="width: 80px; margin-right: 15px;">
+                <button id="addQuestionBtn" class="btn-secondary">➕ Incrementar Límite</button>
+            </div>
+            <p class="small-text">Use el campo superior para definir el número total de preguntas del examen. El contenido se sincronizará al guardar o al cambiar el tipo de evaluación.</p>
+
+            <div id="questionsContainer" class="questions-form">
+                </div>
+            
+            <hr>
+            <button id="saveEvaluationBtn" class="btn-primary-large"><i class="fas fa-save"></i> Guardar Configuración del Examen</button>
+        </div>
+        
+        <div class="card" id="submissionListCard" style="display: none;">
+            <div class="card-header-actions">
+                <button id="backFromSubmissionsBtn" class="btn-secondary-outline" style="margin-right: auto;"><i class="fas fa-arrow-left"></i> Volver a Notas</button>
+            </div>
+            <h2 id="submissionListTitle">Lista de Entregas</h2>
+            
+            <h3>Seleccionar Evaluación a Calificar</h3>
+            <p>Tipo de Evaluación: 
+                <select id="submissionEvalSelect">
+                    <option value="">Seleccione el corte...</option>
+                    <option value="Corte1">Corte 1</option>
+                    <option value="Corte2">Corte 2</option>
+                    <option value="ExamenFinal">Examen Final</option>
+                    <option value="Quiz">Quiz / Tarea</option>
+                </select>
+            </p>
+
+            <div id="submissionListMessage" class="alert-message" style="display: none;"></div>
+            
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Fecha de Entrega</th>
+                        <th>Estado/Nota</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="submissionTableBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card evaluation-card" id="gradeSubmissionCard" style="display: none;">
+            <div class="card-header-actions">
+                <button id="backToSubmissionsBtn" class="btn-secondary-outline" style="margin-right: auto;"><i class="fas fa-arrow-left"></i> Volver a Lista de Entregas</button>
+            </div>
+            <h2 id="gradeSubmissionTitle">Calificar Entrega</h2>
+            <p id="studentSubmissionInfo" class="info-text"></p>
+            <hr>
+            
+            <h3>Respuestas del Estudiante y Puntuación por Pregunta</h3>
+            
+            <div id="gradeSubmissionContainer" class="questions-form">
+                </div>
+            
+            <hr>
+            
+            <div class="final-grade-summary">
+                <h4>Promedio Calculado de la Entrega: <span id="finalSubmissionGrade" class="big-note">0.0 / 5.0</span></h4>
+            </div>
+
+            <button id="saveSubmissionGradeBtn" class="btn-primary-large"><i class="fas fa-upload"></i> Guardar Calificación Final</button>
+        </div>
+
+    </div>
+
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalMessage">
+                </div>
+        </div>
+    </div>
+    <script src="js/docente.js"></script> 
+</body>
+</html>

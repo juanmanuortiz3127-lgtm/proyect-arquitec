@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SIRAB 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="sidebar" id="sidebar">
+        <h2>SIRAB Admin</h2>
+        <a href="#usuarios" class="active"><i class="fas fa-users"></i> <span>Gestión de Usuarios</span></a>
+        <a href="#cursos"><i class="fas fa-book-open"></i> <span>Gestión de Cursos</span></a>
+        <a href="#matriculas"><i class="fas fa-user-plus"></i> <span>Gestionar Matrículas</span></a>
+        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span></a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <div style="display: flex; align-items: center;">
+                <button id="menuToggle" title="Alternar Menú"><i class="fas fa-bars"></i></button>
+                <h1>Panel de Administración</h1>
+            </div>
+            <p>Bienvenido, Administrador</p>
+        </div>
+        
+        <div class="section" id="matriculas" style="display: none;">
+            <div class="card">
+                <h2>Matricular Estudiante en Curso</h2>
+                <form id="enrollForm" class="form-user">
+                    <select id="selectStudent" required>
+                        <option value="" disabled selected>Seleccionar Estudiante</option>
+                        </select>
+                    <select id="selectCourse" required>
+                        <option value="" disabled selected>Seleccionar Curso</option>
+                        </select>
+                    <button type="submit"><i class="fas fa-user-plus"></i> Matricular</button>
+                </form>
+                <div id="enrollMessage" class="alert-message" style="display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Reporte Detallado de Matrículas por Curso</h2>
+                <div id="coursesWithStudentsReport" class="report-container">
+                    <p style="text-align: center;">Cargando reporte...</p>
+                </div>
+                <h3 style="margin-top: 30px;">Desmatricular Estudiante</h3>
+                <form id="unenrollForm" class="form-user">
+                    <select id="unenrollSelectStudent" required>
+                        <option value="" disabled selected>Seleccionar Estudiante</option>
+                        </select>
+                    <select id="unenrollSelectCourse" required>
+                        <option value="" disabled selected>Seleccionar Curso</option>
+                        </select>
+                    <button type="submit" class="btn-danger"><i class="fas fa-user-minus"></i> Desmatricular</button>
+                </form>
+                <div id="unenrollMessage" class="alert-message" style="margin-top: 10px; display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Nota Importante</h2>
+                <p>Use la <a href="#usuarios">Gestión de Usuarios</a> para
+                    crear nuevos Docentes y Estudiantes. Use la <a href="#cursos">Gestión de Cursos</a> para crear las asignaturas. Los enlaces de la barra lateral controlan la vista.</p>
+            </div>
+        </div>
+
+        <div class="section" id="usuarios">
+            <div class="card">
+                <h2>Crear Nuevo Usuario (Docente/Estudiante)</h2>
+                <form id="createUserForm" class="form-user">
+                    <input type="text" id="newUsername" placeholder="Usuario (Ej: juan.orozco)" required>
+                    <input type="password" id="newPassword" placeholder="Contraseña (Mín. 6 Caract.)" required minlength="6">
+                    <select id="newRole" required>
+                        <option value="" disabled selected>Seleccionar Rol</option>
+                        <option value="docente">Docente</option>
+                        <option value="estudiante">Estudiante</option>
+                    </select>
+                    <button type="submit"><i class="fas fa-user-plus"></i> Crear Usuario</button>
+                </form>
+                <div id="createMessage" class="alert-message" style="display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Listado de Usuarios</h2>
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <tr><td colspan="4" style="text-align: center;">Cargando usuarios...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="cursos" style="display: none;">
+            <div class="card">
+                <h2>Crear Nuevo Curso</h2>
+                <form id="createCourseForm" class="form-user">
+                    <input type="text" id="courseName" placeholder="Nombre del Curso (Ej: Ingeniería de Software)" required>
+                    <input type="text" id="courseCode" placeholder="Código (Ej: IS101)" required>
+                    <select id="courseDocente" required>
+                        <option value="" disabled selected>Asignar Docente</option>
+                        </select>
+                    <button type="submit"><i class="fas fa-book"></i> Crear Curso</button>
+                </form>
+                <div id="courseCreateMessage" class="alert-message" style="display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Listado de Cursos</h2>
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Código</th>
+                            <th>Docente Asignado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courseTableBody">
+                          <tr><td colspan="5" style="text-align: center;">Cargando cursos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    
+    <div id="editUserModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button" id="closeEditUserModal">&times;</span> 
+            <h3>Editar Usuario</h3>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <label for="editUsername">Usuario:</label>
+                <input type="text" id="editUsername" required>
+                
+                <label for="editRole">Rol:</label>
+                <select id="editRole" required>
+                    <option value="administrador">Administrador</option>
+                    <option value="docente">Docente</option>
+                    <option value="estudiante">Estudiante</option>
+                </select>
+
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </form>
+            <div id="editUserMessage" class="alert-message" style="margin-top: 15px; display: none;"></div>
+        </div>
+    </div>
+
+    <div id="editCourseModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button" id="closeEditCourseModal">&times;</span>
+            <h3>Editar Curso</h3>
+            <form id="editCourseForm">
+                <input type="hidden" id="editCourseId">
+                <label for="editCourseName">Nombre del Curso:</label>
+                <input type="text" id="editCourseName" required>
+                
+                <label for="editCourseCode">Código:</label>
+                <input type="text" id="editCourseCode" required>
+                
+                <label for="editCourseDocente">Docente Asignado:</label>
+                <select id="editCourseDocente" required> 
+                    <option value="" disabled selected>Cargando docentes...</option>
+                </select>
+
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </form>
+            <div id="editCourseMessage" class="alert-message" style="margin-top: 15px; display: none;"></div>
+        </div>
+    </div>
+
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>
